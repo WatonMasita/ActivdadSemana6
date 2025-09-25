@@ -1,6 +1,7 @@
 package com.example.actividadsemana6;
 
 import android.os.Bundle;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,5 +21,13 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        TextView TVResultado = findViewById(R.id.TVResultado);
+
+        Bundle extras = getIntent().getExtras();
+        if (extras != null) {
+            String nombreFoto = extras.getString("STNombre");
+            TVResultado.setText("Nombre de la foto: " + nombreFoto);
+        }
     }
 }
