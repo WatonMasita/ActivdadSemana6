@@ -26,7 +26,7 @@ public class MainActivity extends AppCompatActivity {
 
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
-            String nombreFoto = extras.getString("STNombre");
+            String nombreFoto = extras.getString("nombreFoto");
             TVResultado.setText("Nombre de la foto: " + nombreFoto);
         }
     }

@@ -15,29 +15,39 @@ import android.widget.EditText;
 import android.widget.ImageView;
 
 public class inicio extends AppCompatActivity {
+    EditText etNombreFoto;
+    Button btAceptar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_inicio);
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
-
-
-
-
         });
-        final Button BTAceptar = (Button) findViewById(R.id.BTAceptar); BTAceptar.setOnClickListener(new View.OnClickListener() {
+
+        etNombreFoto = findViewById(R.id.ETNombreFoto);
+        btAceptar = findViewById(R.id.BTAceptar);
+
+        btAceptar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                EditText ETNombre = (EditText) findViewById(R.id.ETNombreFoto);
-                String StNombre = ETNombre.getText().toString();
+                String nombre = etNombreFoto.getText().toString();
+
+                Intent intent = new Intent(inicio.this, MainActivity.class);
+                intent.putExtra("nombreFoto", nombre);
+                startActivity(intent);
             }
         });
-
     }
 }
+
+
+
+
+
 
